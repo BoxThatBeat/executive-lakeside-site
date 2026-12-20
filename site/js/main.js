@@ -18,7 +18,8 @@
   const setMenu = (open) => {
     root.classList.toggle('menu-open', open);
     menuBtn.setAttribute('aria-expanded', String(open));
-    menuBtn.querySelector('.bar__menu-label').textContent = open ? 'Close' : 'Menu';
+    menuBtn.querySelector('.bar__menu-label').textContent =
+      open ? (menuBtn.dataset.labelClose || 'Close') : (menuBtn.dataset.labelOpen || 'Menu');
   };
   menuBtn?.addEventListener('click', () => setMenu(!root.classList.contains('menu-open')));
   nav?.addEventListener('click', (e) => { if (e.target.closest('a')) setMenu(false); });
@@ -88,7 +89,7 @@
       e.preventDefault();
       const f = document.createElement('iframe');
       f.src = `https://www.youtube-nocookie.com/embed/${box.dataset.video}?autoplay=1&rel=0`;
-      f.title = link.getAttribute('aria-label').replace('Play video: ', '');
+      f.title = box.dataset.title || link.getAttribute('aria-label');
       f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
       f.allowFullscreen = true;
       box.replaceChildren(f);

@@ -192,6 +192,7 @@ ul, ol { margin: 0; padding: 0; }
 }
 .bar__nav a:hover { color: var(--ember-2); }
 .bar__nav .bar__nav-book { color: var(--ember-2); font-style: italic; border: 0; }
+.bar__nav-lang .lang-short { display: none; }
 .menu-open { overflow: hidden; }
 .menu-open .bar { color: var(--on-night); background: transparent; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
 .menu-open .bar__nav { opacity: 1; visibility: visible; transition: opacity .35s var(--ease); }
@@ -204,12 +205,13 @@ ul, ol { margin: 0; padding: 0; }
   .bar__book { display: none; }
   .bar__nav {
     position: static; z-index: auto;
-    flex-direction: row; align-items: center; gap: 28px;
+    flex-direction: row; align-items: center; gap: clamp(16px, 2.2vw, 28px);
     padding: 0; background: none; color: inherit;
     opacity: 1; visibility: visible; transition: none;
   }
   .bar__nav a {
     font: 500 .9375rem/1 var(--sans);
+    white-space: nowrap;
     border: 0; padding: 6px 0; transform: none;
     background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
     transition: background-size .3s var(--ease);
@@ -222,6 +224,8 @@ ul, ol { margin: 0; padding: 0; }
     transition: background .25s, color .25s, border-color .25s;
   }
   .bar__nav .bar__nav-book:hover { background: var(--ember); border-color: var(--ember); color: #fff; }
+  .bar__nav-lang .lang-long { display: none; }
+  .bar__nav-lang .lang-short { display: inline; letter-spacing: .06em; }
 }
 
 /* ---------- hero ---------- */
@@ -511,7 +515,26 @@ figcaption::before { content: "— "; }
   .notes__list { grid-template-columns: 1fr 1fr; gap: 28px 40px; }
 }
 
-/* ---------- 07 purpose ---------- */
+/* ---------- 07 around the lake ---------- */
+.area__head { display: grid; gap: 24px; margin-bottom: clamp(40px, 6vw, 80px); }
+.area__lede { max-width: 44ch; color: var(--on-night-2); font-size: 1.125rem; margin: 0; }
+.places { list-style: none; display: grid; gap: 0; border-top: 1px solid var(--rule-night); }
+.places li { padding: 24px 0; border-bottom: 1px solid var(--rule-night); }
+.places__time {
+  margin: 0 0 6px;
+  font-size: .8125rem; font-weight: 600; letter-spacing: .04em;
+  color: var(--ember-2); font-variant-numeric: tabular-nums;
+}
+.places__name { font-family: var(--serif); font-size: clamp(1.6rem, 5vw, 2.1rem); line-height: 1.05; margin-bottom: 10px; }
+.places li p:last-child { margin: 0; color: var(--on-night-2); max-width: 40ch; }
+
+@media (min-width: 900px) {
+  .area__head { grid-template-columns: 7fr 5fr; align-items: end; gap: 56px; }
+  .places { grid-template-columns: repeat(3, 1fr); column-gap: 48px; border-top: 0; }
+  .places li { padding: 28px 0 32px; border-top: 1px solid var(--rule-night); border-bottom: 0; }
+}
+
+/* ---------- 08 purpose ---------- */
 .purpose__h {
   font-family: var(--serif);
   font-size: clamp(2.4rem, 9vw, 5.25rem);
@@ -566,7 +589,7 @@ figcaption::before { content: "— "; }
   .video { max-width: 980px; }
 }
 
-/* ---------- 08 location ---------- */
+/* ---------- 09 location ---------- */
 .location__grid { display: grid; gap: 48px; }
 .location__lede { font-size: 1.1875rem; margin: 28px 0 36px; max-width: 32ch; }
 .route { margin-bottom: 40px; max-width: 520px; }
@@ -600,7 +623,7 @@ figcaption::before { content: "— "; }
   .location__road img { aspect-ratio: 21 / 9; }
 }
 
-/* ---------- 09 book ---------- */
+/* ---------- 10 book ---------- */
 .book { background: var(--paper); border-top: 1px solid var(--rule); }
 .book__lede { font-size: 1.1875rem; margin: 24px 0 0; color: var(--ink-2); }
 .book__lede a { color: var(--ember); text-underline-offset: 3px; }
