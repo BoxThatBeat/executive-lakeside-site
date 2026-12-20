@@ -4,7 +4,7 @@ The website for a lakefront rental villa in the Gatineau Hills, Quebec. It is a
 static site made of plain HTML, CSS and JavaScript, with no framework, no
 package manager and no build step. Cloudflare Workers serves it.
 
-Live: https://executive-lakeside-villa.buitenwerfa.workers.dev
+Live: https://executivelakeside.ca
 
 ## Project layout
 
@@ -160,9 +160,12 @@ After attaching a custom domain (Worker → **Settings → Domains & Routes → 
 Custom domain**), replace the old address everywhere:
 
 ```sh
-grep -rl 'executive-lakeside-villa.buitenwerfa.workers.dev' site \
-  | xargs sed -i 's#executive-lakeside-villa\.buitenwerfa\.workers\.dev#www.example.ca#g'
+old='executivelakeside\.ca'   # the current address, dots escaped
+new='www.example.ca'
+grep -rlE "$old" site | xargs sed -i "s#$old#$new#g"
 ```
+
+Also change the `routes` entry in `wrangler.jsonc`.
 
 Then update the `Live:` link at the top of this file, and push.
 

@@ -2,6 +2,12 @@
   // Must match the Worker/project name entered in the Cloudflare dashboard.
   "name": "executive-lakeside-villa",
   "compatibility_date": "2026-12-01",
+  // Custom domains (the zone is on this Cloudflare account). Deploying creates
+  // their DNS records and certificates. executivelakeside.ca is the canonical address.
+  "routes": [
+    { "pattern": "executivelakeside.ca", "custom_domain": true },
+    { "pattern": "www.executivelakeside.ca", "custom_domain": true }
+  ],
   // Static site only: serve the files in ./site, no Worker script.
   "assets": {
     "directory": "./site",
