@@ -108,7 +108,10 @@ magick assets/exterior-lakeside-dusk-autumn.jpg -resize 1200x630^ -gravity cente
 **Browser caching:** `_headers` tells browsers to cache images for 30 days. If
 you replace a photo, **give the new file a new name** (and update the
 references), or returning visitors may keep seeing the old one. CSS and JS are
-cached for one day.
+cached for one day. **When you change `style.css`, update the `?v=` date** on its
+`<link>` in `index.html`, `fr/index.html` and `404.html`. Otherwise returning
+visitors get the new HTML with yesterday's styles. Do the same for `main.js`
+(its `<script>` tags have no `?v=` yet; add one the first time it changes).
 
 ## Deploying
 

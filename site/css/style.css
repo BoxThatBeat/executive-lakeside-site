@@ -399,11 +399,13 @@ figcaption::before { content: "— "; }
 .rooms__head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 24px; margin-bottom: clamp(40px, 7vw, 88px); }
 .rooms__tag { font-family: var(--serif); font-size: clamp(1.5rem, 5vw, 2.25rem); margin: 0; color: var(--ink-2); }
 .rooms__tag em { color: var(--ember); }
-.room { display: grid; gap: 24px; }
+/* Phones and tablets: bedroom photo on top, then the text with the ensuite photo beside it.
+   Desktop: bedroom and ensuite photos side by side at the same height, text below. */
+.room { display: grid; grid-template-columns: 1fr auto; gap: 24px 20px; }
 .room + .room { margin-top: clamp(64px, 10vw, 128px); }
+.room__media { grid-column: 1 / -1; }
 .room__media img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
-.room__text { display: grid; grid-template-columns: 1fr auto; column-gap: 20px; align-items: start; }
-.room__text > :not(.room__ensuite) { grid-column: 1; }
+.room__text { grid-column: 1; grid-row: 2; }
 .room__no {
   font-family: var(--serif);
   font-size: clamp(4.5rem, 20vw, 8rem);
@@ -421,17 +423,28 @@ figcaption::before { content: "— "; }
 .room__beds { font-family: var(--serif); font-style: italic; font-size: clamp(1.6rem, 5.6vw, 2.25rem); line-height: 1.1; margin-bottom: 18px; }
 .ticks { list-style: none; }
 .ticks li { padding: 9px 0; border-top: 1px solid var(--rule); font-size: 1rem; }
-.room__ensuite { grid-column: 2; grid-row: 1 / span 3; width: clamp(104px, 30vw, 160px); }
+.room__ensuite { grid-column: 2; grid-row: 2; width: clamp(120px, 38vw, 260px); }
 .room__ensuite img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; }
 .room__ensuite figcaption { font-size: .75rem; line-height: 1.35; }
 
 @media (min-width: 900px) {
-  .room { grid-template-columns: repeat(12, 1fr); gap: 0; align-items: end; }
-  .room__media { grid-column: 1 / 8; }
-  .room__text { grid-column: 9 / 13; grid-template-columns: 1fr; }
-  .room__ensuite { grid-column: 1; grid-row: auto; width: 150px; margin-top: 28px; }
-  .room--flip .room__media { grid-column: 6 / 13; grid-row: 1; }
-  .room--flip .room__text { grid-column: 1 / 5; grid-row: 1; }
+  .room { grid-template-columns: 2fr 1fr; gap: 28px 24px; }
+  .room__media { grid-column: 1; grid-row: 1; }
+  /* the ensuite photo stretches to the bedroom photo's height instead of setting it */
+  .room__ensuite { grid-column: 2; grid-row: 1; width: auto; display: flex; flex-direction: column; }
+  .room__ensuite img { flex: 1 1 0; height: 0; min-height: 0; aspect-ratio: auto; }
+  .room__text {
+    grid-column: 1 / -1; grid-row: 2;
+    display: grid; grid-template-columns: subgrid; align-items: end;
+  }
+  .room__no { grid-column: 1; grid-row: 1; }
+  .room__beds { grid-column: 1; grid-row: 2; margin-bottom: 0; }
+  .ticks { grid-column: 2; grid-row: 1 / span 2; }
+  .room--flip { grid-template-columns: 1fr 2fr; }
+  .room--flip .room__media { grid-column: 2; }
+  .room--flip .room__ensuite { grid-column: 1; }
+  .room--flip .room__no, .room--flip .room__beds { grid-column: 2; }
+  .room--flip .ticks { grid-column: 1; }
 }
 
 /* ---------- 05 photos ---------- */
@@ -612,6 +625,23 @@ figcaption::before { content: "— "; }
 }
 .addr__label { display: block; font: 600 .8125rem/1 var(--sans); letter-spacing: .04em; color: var(--ink-2); margin-bottom: 12px; }
 .addr__aka { font-style: italic; color: var(--ink-2); }
+.dirs { margin-bottom: 36px; max-width: 560px; }
+.dirs__h { font: 600 .8125rem/1.4 var(--sans); letter-spacing: .04em; color: var(--ink-2); margin-bottom: 12px; }
+.dirs__h span { display: block; font-weight: 400; letter-spacing: 0; font-size: .9375rem; }
+.dirs ol { list-style: none; counter-reset: d; border-top: 1px solid var(--rule); }
+.dirs li {
+  counter-increment: d;
+  position: relative;
+  padding: 10px 0 10px 32px;
+  border-bottom: 1px solid var(--rule);
+  font-size: .9688rem;
+}
+.dirs li::before {
+  content: counter(d);
+  position: absolute; left: 0; top: 10px;
+  font-weight: 600; color: var(--ember);
+  font-variant-numeric: tabular-nums;
+}
 .location__map { justify-self: center; width: min(100%, 360px); }
 .location__map img { width: 100%; border-radius: 22px; box-shadow: 0 30px 60px -30px rgba(20, 26, 23, .45); }
 .location__road { margin-top: clamp(64px, 10vw, 120px); }
@@ -645,16 +675,13 @@ figcaption::before { content: "— "; }
   font-family: var(--serif); font-size: 1.25rem;
 }
 .steps a { color: var(--ember); font-weight: 600; text-underline-offset: 3px; word-break: break-word; }
-.book__refund {
-  border-top: 1px solid var(--rule);
-  padding-top: 18px; margin-bottom: 32px;
-  font-size: .9375rem; color: var(--ink-2);
-}
-.ratecard { background: #fff; padding: clamp(22px, 4vw, 40px); margin-inline: calc(var(--gutter) * -1); }
+.steps { margin-bottom: 32px; }
+.steps li:last-child { border-bottom: 1px solid var(--rule); }
+.ratecard { background: #fff; padding: clamp(22px, 4vw, 40px); margin-inline: calc(var(--gutter) * -1); min-width: 0; }
 .ratecard__scroll { overflow-x: auto; }
 .rates { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; font-size: .9375rem; }
 .rates th, .rates td { padding: 10px 8px; text-align: right; border-bottom: 1px solid var(--rule); white-space: nowrap; }
-.rates th:first-child { text-align: left; padding-left: 0; }
+.rates tbody th, .rates .rates__stay { text-align: left; padding-left: 0; }
 .rates td:last-child, .rates thead th:last-child { padding-right: 0; }
 .rates thead th {
   font-size: .75rem; font-weight: 600; letter-spacing: .02em; color: var(--ink-2);
@@ -662,21 +689,33 @@ figcaption::before { content: "— "; }
   border-bottom: 1px solid var(--ink);
 }
 .rates thead th span { font-weight: 400; }
+.rates .rates__group { text-align: center; border-bottom-color: var(--rule); }
 .rates tbody th { font-weight: 600; }
-.rates td:nth-child(3) { color: var(--ink-2); }
-.rates td:last-child { font-weight: 600; }
-.rates tbody tr:nth-child(10) th, .rates tbody tr:nth-child(10) td { border-bottom-color: var(--ink); }
+.rates tbody tr:nth-child(1) th, .rates tbody tr:nth-child(1) td,
+.rates tbody tr:nth-child(11) th, .rates tbody tr:nth-child(11) td { border-bottom-color: var(--ink); }
 .rates tbody tr:hover { background: var(--paper); }
+/* keep the row labels in view when the table scrolls sideways on phones */
+.rates tbody th, .rates .rates__stay { position: sticky; left: 0; z-index: 1; background: #fff; padding-right: 12px; }
+.rates tbody tr:hover th { background: var(--paper); }
+.ratecard__note { margin: 16px 0 0; font-size: .9375rem; color: var(--ink-2); }
 
-.fine { list-style: none; margin-top: clamp(48px, 7vw, 80px); display: grid; gap: 0; border-top: 1px solid var(--rule); }
-.fine li { padding: 16px 0; border-bottom: 1px solid var(--rule); color: var(--ink-2); font-size: .9688rem; }
-.fine strong { color: var(--ink); }
+.terms { margin-top: clamp(48px, 7vw, 80px); display: grid; gap: 48px; }
+.terms__h { font-family: var(--serif); font-size: clamp(1.5rem, 5vw, 2rem); line-height: 1.1; margin-bottom: 16px; }
+.terms p { color: var(--ink-2); font-size: .9688rem; max-width: 52ch; }
+.terms p:last-child { margin-bottom: 0; }
+.terms a { color: var(--ember); text-underline-offset: 3px; }
+.discounts { margin: 0; border-top: 1px solid var(--rule); }
+.discounts > div { display: grid; gap: 4px; padding: 14px 0; border-bottom: 1px solid var(--rule); }
+.discounts dt { font-family: var(--serif); font-size: 1.75rem; line-height: 1.1; }
+.discounts dd { margin: 0; color: var(--ink-2); font-size: .9688rem; }
+.discounts b { color: var(--ink); font-weight: 600; }
 
 .contact {
   margin-top: clamp(56px, 8vw, 96px);
-  display: grid; gap: 16px;
+  display: grid; gap: 32px;
 }
-.contact p:first-child { color: var(--ink-2); margin: 0; max-width: 40ch; }
+.contact__group { display: grid; gap: 8px; border-top: 1px solid var(--rule); padding-top: 16px; }
+.contact__label { font: 600 .8125rem/1.4 var(--sans); letter-spacing: .04em; color: var(--ink-2); }
 .contact__lines { display: grid; gap: 4px; margin: 0; }
 .contact__lines a {
   font-family: var(--serif);
@@ -692,11 +731,15 @@ figcaption::before { content: "— "; }
 
 @media (min-width: 600px) {
   .ratecard { margin-inline: 0; }
+  .discounts > div { grid-template-columns: minmax(7rem, auto) 1fr; gap: 20px; align-items: baseline; }
 }
 @media (min-width: 900px) {
+  .terms { grid-template-columns: 1fr 1fr; column-gap: 72px; }
+  .contact__group { grid-template-columns: 4fr 8fr; align-items: baseline; gap: 48px; }
+}
+/* side by side only when the 8-column rate table fits without scrolling */
+@media (min-width: 1200px) {
   .book__grid { grid-template-columns: 5fr 6fr; gap: 72px; align-items: start; }
-  .fine { grid-template-columns: 1fr 1fr; column-gap: 48px; }
-  .contact { grid-template-columns: 4fr 8fr; align-items: end; gap: 48px; }
 }
 
 /* ---------- footer ---------- */
